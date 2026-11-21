@@ -13,6 +13,8 @@ food_x = random.randrange(0, 1280, 20)
 food_y = random.randrange(0, 720, 20)
 speed = 20
 direction = 0
+past_dir = [0, 0]
+game_over_dir = [["right", "up"], ["right", "down"], ["left", "up"], ["left", "down"], ["up", "left"], ["up", "right"], ["down", "left"], ["down", "right"]]
 past_time = 0
 eaten = False
 
@@ -56,6 +58,9 @@ while running:
             direction = "down"
         elif arrowkeys[3]:
             direction = "up"
+        if past_dir[0] != direction and past_dir[1] != direction:
+            past_dir.append(direction)
+            past_dir.pop(0)
 
         if (pygame.time.get_ticks() - past_time) > 200:
             if direction == "right":
@@ -82,8 +87,16 @@ while running:
             pygame.draw.rect(screen, (255, 0, 0), (food_x, food_y, 20, 20))
             past_time = pygame.time.get_ticks()
 
+        if (snake_x, snake_y) in snake[:-1] and past_dir in game_over_dir:
+            game_over = True
+            font = pygame.font.Font(None, 50)
+            text = "GAME OVER"
+            text_surface = font.render(text, True, (255, 255, 255))
+            gameover_screen = text_surface.get_rect(center=(640, 320))
+            screen.blit(text_surface, gameover_screen)
+            pygame.display.flip()
 
-        if snake_x < 0 or snake_x > 1280 or snake_y < 0 or snake_y > 720 or (snake_x, snake_y) in snake[:-1]:
+        if snake_x < 0 or snake_x > 1280 or snake_y < 0 or snake_y > 720:
             game_over = True
             font = pygame.font.Font(None, 50)
             text = "GAME OVER"
