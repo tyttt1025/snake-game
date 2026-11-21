@@ -13,6 +13,7 @@ food_x = random.randrange(0, 1280, 20)
 food_y = random.randrange(0, 720, 20)
 speed = 20
 direction = 0
+changed_dir = False
 past_dir = [0, 0]
 game_over_dir = [["right", "up"], ["right", "down"], ["left", "up"], ["left", "down"], ["up", "left"], ["up", "right"], ["down", "left"], ["down", "right"]]
 past_time = 0
@@ -51,14 +52,22 @@ while running:
         keys = pygame.key.get_pressed()
         arrowkeys = [keys[pygame.K_DOWN], keys[pygame.K_LEFT], keys[pygame.K_RIGHT], keys[pygame.K_UP]]
         if arrowkeys[2]:
-            direction = "right"
+            if past_dir[1] != "left":
+                direction = "right"
+                changed_dir = True
         elif arrowkeys[1]:
-            direction = "left"
+            if past_dir[1] != "right" and past_dir[1] != 0:
+                direction = "left"
+                changed_dir = True
         elif arrowkeys[0]:
-            direction = "down"
+            if past_dir[1] != "up":
+                direction = "down"
+                changed_dir = True
         elif arrowkeys[3]:
-            direction = "up"
-        if past_dir[0] != direction and past_dir[1] != direction:
+            if past_dir[1] != "down":
+                direction = "up"
+                changed_dir = True
+        if changed_dir:
             past_dir.append(direction)
             past_dir.pop(0)
 
@@ -87,7 +96,7 @@ while running:
             pygame.draw.rect(screen, (255, 0, 0), (food_x, food_y, 20, 20))
             past_time = pygame.time.get_ticks()
 
-        if (snake_x, snake_y) in snake[:-1] and past_dir in game_over_dir:
+        if (snake_x, snake_y) in snake[:-1]:
             game_over = True
             font = pygame.font.Font(None, 50)
             text = "GAME OVER"
