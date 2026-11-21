@@ -15,7 +15,6 @@ speed = 20
 direction = 0
 changed_dir = False
 past_dir = [0, 0]
-game_over_dir = [["right", "up"], ["right", "down"], ["left", "up"], ["left", "down"], ["up", "left"], ["up", "right"], ["down", "left"], ["down", "right"]]
 past_time = 0
 eaten = False
 
