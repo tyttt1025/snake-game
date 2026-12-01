@@ -45,8 +45,14 @@ while running:
             eaten = True
 
         if eaten:
-            food_x = random.randrange(0, 1280, 40)
-            food_y = random.randrange(0, 720, 40)
+            while True:
+                food_x = random.randrange(0, 1280, 40)
+                food_y = random.randrange(0, 720, 40)
+                if (food_x, food_y) in snake:
+                    food_x = random.randrange(0, 1280, 40)
+                    food_y = random.randrange(0, 720, 40)
+                else:
+                    break
 
         keys = pygame.key.get_pressed()
         arrowkeys = [keys[pygame.K_DOWN], keys[pygame.K_LEFT], keys[pygame.K_RIGHT], keys[pygame.K_UP]]
@@ -88,23 +94,17 @@ while running:
                 snake.pop(0)
                 snake.append((snake_x, snake_y))
 
-            screen.fill("black")
+            screen.fill((86, 191, 86))
+            for i in range(32):
+                for j in range(9):
+                    pygame.draw.rect(screen, (81, 181, 81), (i*40, j*80+((i%2)*40), 40, 40))
             for i in range(len(snake)):
                 x, y = snake[i]
-                pygame.draw.rect(screen, (0, 255, 0), (x, y, 40, 40))
+                pygame.draw.rect(screen, (0, 0, 255), (x, y, 40, 40))
             pygame.draw.rect(screen, (255, 0, 0), (food_x, food_y, 40, 40))
             past_time = pygame.time.get_ticks()
 
-        if (snake_x, snake_y) in snake[:-1]:
-            game_over = True
-            font = pygame.font.Font(None, 50)
-            text = "GAME OVER"
-            text_surface = font.render(text, True, (255, 255, 255))
-            gameover_screen = text_surface.get_rect(center=(640, 320))
-            screen.blit(text_surface, gameover_screen)
-            pygame.display.flip()
-
-        if snake_x < 0 or snake_x > 1280 or snake_y < 0 or snake_y > 720:
+        if snake_x < 0 or snake_x > 1280 or snake_y < 0 or snake_y > 720 or (snake_x, snake_y) in snake[:-1]:
             game_over = True
             font = pygame.font.Font(None, 50)
             text = "GAME OVER"
