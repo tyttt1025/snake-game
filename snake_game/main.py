@@ -6,12 +6,12 @@ screen = pygame.display.set_mode((1280, 720))
 clock = pygame.time.Clock()
 running = True
 game_over = False
-snake_x = 40
+snake_x = 80
 snake_y = 0
-snake = [(0, 0), (20, 0), (40, 0)]
-food_x = random.randrange(0, 1280, 20)
-food_y = random.randrange(0, 720, 20)
-speed = 20
+snake = [(0, 0), (40, 0), (80, 0)]
+food_x = random.randrange(0, 1280, 40)
+food_y = random.randrange(0, 720, 40)
+speed = 40
 direction = 0
 changed_dir = False
 past_dir = [0, 0]
@@ -25,28 +25,28 @@ while running:
         elif event.type == pygame.KEYDOWN and game_over == True:
             if event.key == pygame.K_r:
                 snake.clear()
-                snake_x = 40
+                snake_x = 80
                 snake_y = 0
-                snake = [(0, 0), (20, 0), (40, 0)]
-                food_x = random.randrange(0, 1280, 20)
-                food_y = random.randrange(0, 720, 20)
+                snake = [(0, 0), (40, 0), (80, 0)]
+                food_x = random.randrange(0, 1280, 40)
+                food_y = random.randrange(0, 720, 40)
                 direction = 0
                 game_over = False
                 screen.fill("black")
 
     if game_over == False:
-        if snake_x == food_x - 20 and snake_y == food_y and (direction == "right" or direction == 0):
+        if snake_x == food_x - 40 and snake_y == food_y and (direction == "right" or direction == 0):
             eaten = True
-        elif snake_x == food_x + 20 and snake_y == food_y and direction == "left":
+        elif snake_x == food_x + 40 and snake_y == food_y and direction == "left":
             eaten = True
-        elif snake_y == food_y - 20 and snake_x == food_x and direction == "down":
+        elif snake_y == food_y - 40 and snake_x == food_x and direction == "down":
             eaten = True
-        elif snake_y == food_y + 20 and snake_x == food_x and direction == "up":
+        elif snake_y == food_y + 40 and snake_x == food_x and direction == "up":
             eaten = True
 
         if eaten:
-            food_x = random.randrange(0, 1280, 20)
-            food_y = random.randrange(0, 720, 20)
+            food_x = random.randrange(0, 1280, 40)
+            food_y = random.randrange(0, 720, 40)
 
         keys = pygame.key.get_pressed()
         arrowkeys = [keys[pygame.K_DOWN], keys[pygame.K_LEFT], keys[pygame.K_RIGHT], keys[pygame.K_UP]]
@@ -91,8 +91,8 @@ while running:
             screen.fill("black")
             for i in range(len(snake)):
                 x, y = snake[i]
-                pygame.draw.rect(screen, (0, 255, 0), (x, y, 20, 20))
-            pygame.draw.rect(screen, (255, 0, 0), (food_x, food_y, 20, 20))
+                pygame.draw.rect(screen, (0, 255, 0), (x, y, 40, 40))
+            pygame.draw.rect(screen, (255, 0, 0), (food_x, food_y, 40, 40))
             past_time = pygame.time.get_ticks()
 
         if (snake_x, snake_y) in snake[:-1]:
